@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:site_name" content="House Vacancy Finder">
+  <meta property="og:description" content="Publish and manage your Nairobi rental listings with House Vacancy Finder.">
+  <title>Landlord portal | House Vacancy Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">House Vacancy Finder</a>
+    <nav>
+      <a href="/">Find a house</a>
+      <a href="/landlord.html" class="active">Landlord portal</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Signed-out view -->
+    <section id="authSection" class="two-col">
+      <form id="loginForm" class="box">
+        <h2>Sign in</h2>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Sign in</button>
+        <p id="loginMsg" class="msg" role="status"></p>
+      </form>
+
+      <form id="registerForm" class="box">
+        <h2>Create a landlord account</h2>
+        <label for="regName">Full name</label>
+        <input id="regName" type="text" maxlength="150" autocomplete="name" required>
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" autocomplete="email" required>
+        <label for="regPassword">Password (at least 8 characters)</label>
+        <input id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="btn" type="submit">Create account</button>
+        <p id="registerMsg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Signed-in view -->
+    <section id="dashSection" class="hidden">
+      <div class="dash-head">
+        <h2 id="welcome">Your listings</h2>
+        <button id="btnLogout" class="btn secondary small" type="button">Sign out</button>
+      </div>
+
+      <form id="listingForm" class="box">
+        <h2>Add a vacant house</h2>
+        <div class="two-col">
+          <div>
+            <label for="title">Title</label>
+            <input id="title" type="text" maxlength="150" required placeholder="e.g. Bright 1-bedroom in Kilimani">
+
+            <label for="description">Description</label>
+            <textarea id="description" maxlength="2000" required placeholder="Facilities, water, parking, security..."></textarea>
+
+            <div class="row">
+              <div>
+                <label for="rent">Rent (KSh per month)</label>
+                <input id="rent" type="number" min="1" step="100" required>
+              </div>
+              <div>
+                <label for="bedrooms">Bedrooms</label>
+                <input id="bedrooms" type="number" min="0" max="20" value="1" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="ptype">Property type</label>
+                <select id="ptype">
+                  <option value="bedsitter">Bedsitter</option>
+                  <option value="studio">Studio</option>
+                  <option value="apartment" selected>Apartment</option>
+                  <option value="maisonette">Maisonette</option>
+                  <option value="bungalow">Bungalow</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div>
+            <label for="phone">Public contact phone</label>
+                <input id="phone" type="tel" maxlength="30" required placeholder="+2547...">
+            <p class="hint">Your phone number and account email appear on the listing.</p>
+              </div>
+            </div>
+
+            <label for="locationName">Area / estate name</label>
+            <input id="locationName" type="text" maxlength="150" placeholder="e.g. Kilimani">
+
+            <label for="photos">Photos (up to 5, JPEG or PNG)</label>
+            <input id="photos" type="file" accept="image/jpeg,image/png" multiple>
+          </div>
+
+          <div>
+            <label>House location (click the map to place the pin)</label>
+            <div id="pickMap"></div>
+            <p id="coordText" class="hint">No location picked yet.</p>
+          </div>
+        </div>
+        <button class="btn" type="submit" id="btnSave">Publish listing</button>
+        <p id="listingMsg" class="msg" role="status"></p>
+      </form>
+
+      <div class="box" style="margin-top:1.25rem">
+        <h2>My listings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Title</th><th>Rent</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="myListings"></tbody>
+          </table>
+        </div>
+        <p id="myMsg" class="msg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/landlord.js"></script>
+</body>
+</html>

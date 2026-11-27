@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>House Vacancy Finder</title>
+  <meta name="description" content="Find vacant homes in Nairobi by rent, property type, and distance, or publish a rental listing.">
+  <meta property="og:site_name" content="House Vacancy Finder">
+  <meta property="og:title" content="House Vacancy Finder">
+  <meta property="og:description" content="Find vacant homes in Nairobi by rent, property type, and distance, or publish a rental listing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">House Vacancy Finder</a>
+    <nav>
+      <a href="/" class="active">Find a house</a>
+      <a href="/landlord.html">Landlord portal</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <h2>Find a vacant house</h2>
+      <p class="hint">Click the map to set your search point, or use your current location.</p>
+
+      <button id="btnLocate" type="button" class="btn secondary">Use my location</button>
+      <p id="anchorText" class="hint">No search point set. Showing all vacancies.</p>
+
+      <label for="radius">Distance from search point</label>
+      <select id="radius">
+        <option value="1">Within 1 km</option>
+        <option value="5" selected>Within 5 km</option>
+        <option value="10">Within 10 km</option>
+      </select>
+
+      <label for="maxRent">Maximum rent (KSh per month)</label>
+      <input id="maxRent" type="number" min="0" step="500" placeholder="e.g. 30000">
+
+      <label for="type">Property type</label>
+      <select id="type">
+        <option value="">Any type</option>
+        <option value="bedsitter">Bedsitter</option>
+        <option value="studio">Studio</option>
+        <option value="apartment">Apartment</option>
+        <option value="maisonette">Maisonette</option>
+        <option value="bungalow">Bungalow</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="bedrooms">Bedrooms</label>
+      <select id="bedrooms">
+        <option value="">Any</option>
+        <option value="1">1 or more</option>
+        <option value="2">2 or more</option>
+        <option value="3">3 or more</option>
+      </select>
+
+      <button id="btnSearch" type="button" class="btn">Search vacancies</button>
+      <button id="btnClear" type="button" class="btn secondary">Clear search point</button>
+      <p id="message" class="msg" role="status"></p>
+    </aside>
+
+    <section>
+      <div id="map" aria-label="Map of matching houses"></div>
+      <div id="resultsHead" class="results-head"></div>
+      <div id="results" class="cards"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="House details">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
